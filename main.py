@@ -1,7 +1,6 @@
 """Write the one-line AI excuse to $MAKEFUN_OUTPUT_DIR/entry.txt."""
 
 import os
-from pathlib import Path
 
 TEXT = (
     "It works on my machine because my machine is a context window: "
@@ -12,9 +11,9 @@ TEXT = (
 
 
 def main():
-    output_dir = Path(os.environ["MAKEFUN_OUTPUT_DIR"])
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(TEXT + "\n", encoding="utf-8")
+    os.makedirs(os.environ["MAKEFUN_OUTPUT_DIR"], exist_ok=True)
+    with open(os.path.join(os.environ["MAKEFUN_OUTPUT_DIR"], "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(TEXT + "\n")
 
 
 if __name__ == "__main__":
