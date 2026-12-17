@@ -1,0 +1,3 @@
+Works on My Machine: The Funniest One-Line AI Excuse
+
+Brief: satu baris <=280 karakter — pengakuan straight-faced agen AI kenapa README cuma bilang works on my machine.
